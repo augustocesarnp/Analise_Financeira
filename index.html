@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>À Vista ou Parcelado?</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-light: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding-bottom: 32px;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      margin: 4px 0 4px;
+      text-align: center;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: #e2e8f0;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .row .field {
+      flex: 1;
+      margin-bottom: 0;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .option-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+      font-size: 0.9rem;
+    }
+
+    .option-row:last-child {
+      border-bottom: none;
+    }
+
+    .option-label {
+      color: var(--muted);
+    }
+
+    .option-value {
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .badge-best {
+      display: inline-block;
+      font-size: 0.68rem;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .verdict {
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .verdict.parcelar {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .verdict.avista {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .sub-header {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin: 12px 0 6px;
+      font-weight: 700;
+    }
+
+    .highlight-val {
+      color: var(--green);
+      font-size: 1.05rem;
+    }
+
+    .neg-val {
+      color: var(--amber);
+      font-size: 1.05rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    button:active {
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>À Vista ou Parcelado?</h1>
+    <div class="subtitle">Comparativo com Custo de Capital (Juros Compostos)</div>
+
+    <div class="card">
+      <div class="card-title">1. Dados da Compra</div>
+
+      <div class="field">
+        <label for="valor">Valor do produto (R$)</label>
+        <input type="number" id="valor" value="350000" step="0.01" min="0" />
+      </div>
+
+      <div class="row" style="margin-bottom: 12px;">
+        <div class="field">
+          <label for="descPct">Desconto à vista (%)</label>
+          <input type="number" id="descPct" value="12" step="0.01" min="0" max="100" />
+        </div>
+        <div class="field">
+          <label for="descVal">Valor à vista (R$)</label>
+          <input type="number" id="descVal" value="308000" step="0.01" min="0" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="cashback">Cashback no CC (%)</label>
+          <input type="number" id="cashback" value="1" step="0.01" min="0" max="100" />
+        </div>
+        <div class="field">
+          <label for="parcelas">Nº de parcelas</label>
+          <input type="number" id="parcelas" value="36" step="1" min="1" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">2. Custo de Capital (Investimento)</div>
+      <div class="row">
+        <div class="field">
+          <label for="invMes">Retorno mensal (% a.m.)</label>
+          <input type="number" id="invMes" value="0.93" step="0.0001" min="0" />
+        </div>
+        <div class="field">
+          <label for="invAno">Retorno anual (% a.a.)</label>
+          <input type="number" id="invAno" value="11.7489" step="0.0001" min="0" />
+        </div>
+      </div>
+      <button onclick="calcular()">Calcular Comparativo</button>
+    </div>
+
+    <div class="card" id="boxOpcoes">
+      <div class="card-title">1º Passo: Opções de Pagamento e Taxas</div>
+      <div class="option-row">
+        <span class="option-label" id="lblOp1">Opção 1: À vista</span>
+        <span class="option-value" id="resOp1">—</span>
+      </div>
+      <div class="option-row">
+        <span class="option-label" id="lblOp2">Opção 2: À vista no CC (Cashback)</span>
+        <span class="option-value" id="resOp2">—</span>
+      </div>
+      <div class="option-row">
+        <span class="option-label">Opção 3: Parcelado (com Cashback)</span>
+        <span class="option-value" id="resOp3">—</span>
+      </div>
+      <div class="option-row">
+        <span class="option-label">Taxa implícita (a.m. / a.a.)</span>
+        <span class="option-value" id="resTaxa">—</span>
+      </div>
+      <div class="option-row">
+        <span class="option-label">Investimento (a.m. / a.a.)</span>
+        <span class="option-value" id="resInv">—</span>
+      </div>
+    </div>
+
+    <div class="card" id="boxResultado">
+      <div class="card-title">2º Passo: Comparar a Melhor Opção a Vista ou a Prazo</div>
+      <div class="verdict parcelar" id="veredito">—</div>
+
+      <div class="sub-header" id="lblAcumulado">Acumulado no período</div>
+      <div class="option-row">
+        <span class="option-label">Juros Pagos nas Parcelas</span>
+        <span class="option-value" id="resJurosPagos">—</span>
+      </div>
+      <div class="option-row">
+        <span class="option-label">Juros Ganhos no Investimento</span>
+        <span class="option-value" id="resJurosGanhos">—</span>
+      </div>
+      <div class="option-row">
+        <span class="option-label">Saldo do Parcelamento</span>
+        <span class="option-value" id="resSaldo">—</span>
+      </div>
+
+      <div class="sub-header">Referência do 1º mês (taxas exatas)</div>
+      <div class="option-row">
+        <span class="option-label" id="lblJurosPagosM1">Juros Pagos no 1º mês</span>
+        <span class="option-value" id="resJurosPagosM1">—</span>
+      </div>
+      <div class="option-row">
+        <span class="option-label" id="lblJurosGanhosM1">Juros Ganhos no 1º mês</span>
+        <span class="option-value" id="resJurosGanhosM1">—</span>
+      </div>
+      <div class="option-row">
+        <span class="option-label">Saldo no 1º mês</span>
+        <span class="option-value" id="resSaldoM1">—</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fmtBRL = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const fmtPct = (v, d = 2) => (v * 100).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }) + "%";
+
+    const elValor = document.getElementById("valor");
+    const elDescPct = document.getElementById("descPct");
+    const elDescVal = document.getElementById("descVal");
+    const elCashback = document.getElementById("cashback");
+    const elParcelas = document.getElementById("parcelas");
+    const elInvMes = document.getElementById("invMes");
+    const elInvAno = document.getElementById("invAno");
+
+    // Sincronização bidirecional Desconto (%) <-> Valor à vista (R$)
+    elDescPct.addEventListener("input", () => {
+      const val = parseFloat(elValor.value) || 0;
+      const pct = parseFloat(elDescPct.value) || 0;
+      elDescVal.value = (val * (1 - pct / 100)).toFixed(2);
+      calcular();
+    });
+
+    elDescVal.addEventListener("input", () => {
+      const val = parseFloat(elValor.value) || 0;
+      const valorAVista = parseFloat(elDescVal.value) || 0;
+      if (val > 0) {
+        const pct = Math.max(0, 100 - (valorAVista / val) * 100);
+        elDescPct.value = pct.toFixed(4);
+      } else {
+        elDescPct.value = 0;
+      }
+      calcular();
+    });
+
+    elValor.addEventListener("input", () => {
+      const val = parseFloat(elValor.value) || 0;
+      const pct = parseFloat(elDescPct.value) || 0;
+      elDescVal.value = (val * (1 - pct / 100)).toFixed(2);
+      calcular();
+    });
+
+    // Sincronização bidirecional Investimento a.m. <-> a.a.
+    elInvMes.addEventListener("input", () => {
+      const m = (parseFloat(elInvMes.value) || 0) / 100;
+      const a = Math.pow(1 + m, 12) - 1;
+      elInvAno.value = (a * 100).toFixed(4);
+      calcular();
+    });
+
+    elInvAno.addEventListener("input", () => {
+      const a = (parseFloat(elInvAno.value) || 0) / 100;
+      const m = Math.pow(1 + a, 1 / 12) - 1;
+      elInvMes.value = (m * 100).toFixed(4);
+      calcular();
+    });
+
+    [elCashback, elParcelas].forEach((el) => el.addEventListener("input", calcular));
+
+    // Equivalente exato à função =TAXA(n, -pmt, pv, 0, 0) do Excel
+    function calcularTaxaMensal(n, pmt, pv) {
+      if (n <= 0 || pv <= 0) return 0;
+      const total = pmt * n;
+      if (Math.abs(total - pv) < 1e-9) return 0;
+
+      const f = (r) => pv - pmt * ((1 - Math.pow(1 + r, -n)) / r);
+      let low = 1e-9;
+      let high = 1.0;
+
+      if (total < pv) {
+        return 0;
+      }
+
+      for (let i = 0; i < 120; i++) {
+        const mid = (low + high) / 2;
+        if (f(mid) > 0) {
+          high = mid;
+        } else {
+          low = mid;
+        }
+      }
+      return (low + high) / 2;
+    }
+
+    function calcular() {
+      const valor = parseFloat(elValor.value) || 0;
+      const desc = (parseFloat(elDescPct.value) || 0) / 100;
+      const cashback = (parseFloat(elCashback.value) || 0) / 100;
+      const n = Math.max(1, parseInt(elParcelas.value, 10) || 1);
+      const invMensal = (parseFloat(elInvMes.value) || 0) / 100;
+      const invAnual = Math.pow(1 + invMensal, 12) - 1;
+
+      const opcao1 = valor * (1 - desc);
+      const opcao2 = valor * (1 - cashback);
+      const parcela = opcao2 / n;
+
+      // Sempre adota o menor valor entre Opção 1 (À vista) e Opção 2 (À vista no CC)
+      const op1EhMenor = opcao1 <= opcao2;
+      const pv = Math.min(opcao1, opcao2);
+
+      const rateM = calcularTaxaMensal(n, parcela, pv);
+      const rateA = Math.pow(1 + rateM, 12) - 1;
+
+      // Acumulado no período (base pv, sem saques no investimento)
+      const jurosPagosTotal = opcao2 - pv;
+      const jurosGanhosTotal = pv * (Math.pow(1 + invMensal, n) - 1);
+      const saldoTotal = jurosGanhosTotal - jurosPagosTotal;
+
+      // Referência do 1º mês (taxas exatas)
+      const jurosPagosM1 = pv * rateM;
+      const jurosGanhosM1 = pv * invMensal;
+      const saldoM1 = jurosGanhosM1 - jurosPagosM1;
+
+      // Atualiza 1º Passo
+      document.getElementById("lblOp1").innerHTML =
+        `Opção 1: À vista${op1EhMenor ? '<span class="badge-best">BASE</span>' : ""}`;
+      document.getElementById("lblOp2").innerHTML =
+        `Opção 2: À vista no CC${!op1EhMenor ? '<span class="badge-best">BASE</span>' : ""}`;
+
+      document.getElementById("resOp1").textContent = fmtBRL(opcao1);
+      document.getElementById("resOp2").textContent = fmtBRL(opcao2);
+      document.getElementById("resOp3").textContent = `${n}x de ${fmtBRL(parcela)}`;
+      document.getElementById("resTaxa").textContent = `${fmtPct(rateM, 2)} / ${fmtPct(rateA, 2)}`;
+      document.getElementById("resInv").textContent = `${fmtPct(invMensal, 2)} / ${fmtPct(invAnual, 2)}`;
+
+      // Atualiza Veredito
+      const vereditoEl = document.getElementById("veredito");
+      if (saldoTotal > 0) {
+        vereditoEl.className = "verdict parcelar";
+        vereditoEl.textContent = "Resultado: Opção 3 — A Prazo no Cartão de Crédito";
+      } else {
+        vereditoEl.className = "verdict avista";
+        vereditoEl.textContent = op1EhMenor
+          ? "Resultado: Opção 1 — À Vista com Desconto"
+          : "Resultado: Opção 2 — À Vista no Cartão (Cashback)";
+      }
+
+      // Atualiza 2º Passo
+      document.getElementById("lblAcumulado").textContent = `Acumulado nos ${n} meses (base ${fmtBRL(pv)})`;
+      document.getElementById("resJurosPagos").textContent = fmtBRL(jurosPagosTotal);
+      document.getElementById("resJurosGanhos").textContent = fmtBRL(jurosGanhosTotal);
+
+      const saldoEl = document.getElementById("resSaldo");
+      saldoEl.textContent = (saldoTotal >= 0 ? "+ " : "") + fmtBRL(saldoTotal);
+      saldoEl.className = "option-value " + (saldoTotal >= 0 ? "highlight-val" : "neg-val");
+
+      document.getElementById("lblJurosPagosM1").textContent = `Juros Pagos no 1º mês (${fmtPct(rateM, 4)})`;
+      document.getElementById("lblJurosGanhosM1").textContent = `Juros Ganhos no 1º mês (${fmtPct(invMensal, 4)})`;
+      document.getElementById("resJurosPagosM1").textContent = fmtBRL(jurosPagosM1);
+      document.getElementById("resJurosGanhosM1").textContent = fmtBRL(jurosGanhosM1);
+
+      const saldoM1El = document.getElementById("resSaldoM1");
+      saldoM1El.textContent = (saldoM1 >= 0 ? "+ " : "") + fmtBRL(saldoM1);
+      saldoM1El.className = "option-value " + (saldoM1 >= 0 ? "highlight-val" : "neg-val");
+    }
+
+    // Executa com os valores iniciais ao abrir
+    calcular();
+  </script>
+</body>
+</html>
